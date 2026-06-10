@@ -1,0 +1,7 @@
+path: C:/Users/XD GAMING/Downloads/Kimi_Agent_Full Project Code Generation/app/datasets/weapon-dataset-for-yolov5/dataset/dataset
+
+train: images/train
+val: images/val
+
+nc: 2
+names: ["class1", "class2"]

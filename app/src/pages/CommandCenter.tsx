@@ -36,7 +36,7 @@ export default function CommandCenter() {
   const [currentFrame, setCurrentFrame] = useState<StreamFrame | null>(null)
   const [threatLevel, setThreatLevel] = useState('LOW')
   const [logs, setLogs] = useState<string[]>([])
-  const [systemStats, setSystemStats] = useState({ cpu: 42, memory: 58, network: 12, fps: 20 })
+  const [systemStats, setSystemStats] = useState({ cpu: 42, memory: 58, network: 12, fps: 60 })
   const [scanActive, setScanActive] = useState(false)
   const [selectedCamera, setSelectedCamera] = useState('CAM-001')
   const wsRef = useRef<WebSocket | null>(null)
@@ -45,10 +45,6 @@ export default function CommandCenter() {
 
   const cameras = [
     { id: 'CAM-001', name: 'Lobby Main Entrance' },
-    { id: 'CAM-002', name: 'Parking Garage L1' },
-    { id: 'CAM-003', name: 'Elevator Bank A' },
-    { id: 'CAM-004', name: 'Server Room Corridor' },
-    { id: 'CAM-005', name: 'Rooftop Access' },
   ]
 
   const connectWebSocket = useCallback(() => {
@@ -59,7 +55,7 @@ export default function CommandCenter() {
 
     ws.onopen = () => {
       setConnected(true)
-      ws.send(JSON.stringify({ source: 'demo', camera_id: selectedCamera }))
+      ws.send(JSON.stringify({ source: "c:\\Users\\XD GAMING\\Downloads\\video1.mp4", camera_id: selectedCamera }))
     }
 
     ws.onmessage = (event) => {
@@ -117,7 +113,7 @@ export default function CommandCenter() {
   const handleCameraSwitch = (camId: string) => {
     setSelectedCamera(camId)
     if (wsRef.current?.readyState === WebSocket.OPEN) {
-      wsRef.current.send(JSON.stringify({ source: 'demo', camera_id: camId }))
+      wsRef.current.send(JSON.stringify({ source: "c:\\Users\\XD GAMING\\Downloads\\video1.mp4", camera_id: camId }))
     }
   }
 
@@ -365,20 +361,9 @@ function DetectionOverlay({ detection }: { detection: Detection }) {
       initial={{ opacity: 0, scale: 0.95 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.2 }}
-    >
-      <div
-        className="absolute -top-5 left-0 px-1.5 py-0.5 text-[10px] whitespace-nowrap font-mono-data"
-        style={{
-          background: THREAT_COLORS[detection.threat_level],
-          color: '#000',
-        }}
-      >
-        {detection.class.toUpperCase()} #{detection.id} {(detection.confidence * 100).toFixed(0)}%
-      </div>
-    </motion.div>
+    />
   )
 }
-
 function Gauge({ label, value, unit }: { label: string; value: number; unit: string }) {
   return (
     <div>

@@ -23,7 +23,7 @@ logger = logging.getLogger(__name__)
 
 
 class VideoProcessor:
-    def __init__(self, camera_id: str = "CAM-001", source: str = "demo", model_path: str = None):
+    def __init__(self, camera_id: str = "CAM-001", source: str = r"c:\Users\XD GAMING\Downloads\video1.mp4", model_path: str = None):
         self.camera_id = camera_id
         self.source = source
         self.detector = WeaponDetector(model_path or YOLO_MODEL, CONF_THRESHOLD, IOU_THRESHOLD)

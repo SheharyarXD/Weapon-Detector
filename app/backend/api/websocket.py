@@ -7,7 +7,7 @@ from datetime import datetime
 
 from backend.pipeline.video_processor import VideoProcessor
 from backend.database import log_system_event
-
+from backend.config import YOLO_CUSTOM_MODEL
 logger = logging.getLogger(__name__)
 
 active_streams: Dict[str, WebSocket] = {}
@@ -21,9 +21,9 @@ async def handle_video_stream(websocket: WebSocket):
     try:
         config_data = await websocket.receive_text()
         config = json.loads(config_data)
-        source = config.get("source", "demo")
+        source = config.get("source", r"c:\Users\XD GAMING\Downloads\video1.mp4")
         camera_id = config.get("camera_id", "CAM-001")
-        model_path = config.get("model_path", None)
+        model_path = config.get("model_path", YOLO_CUSTOM_MODEL)
         logger.info(f"Video stream started: client={client_id}, camera={camera_id}, source={source}")
         await log_system_event("stream", f"Stream started: {camera_id}", "info")
         processor = VideoProcessor(camera_id=camera_id, source=source, model_path=model_path)
